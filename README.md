@@ -29,8 +29,8 @@
 需要 Python 3.9 或更新版本，只用标准库，不用装任何依赖。
 
 ```bash
-git clone https://github.com/garycaogan/intel-radar.git
-cd intel-radar
+git clone https://github.com/garycaogan/gary-intel-radar.git
+cd gary-intel-radar
 cp .env.example .env        # 然后编辑 .env，填 TIKHUB_API_KEY 和 LLM_API_KEY
 ```
 

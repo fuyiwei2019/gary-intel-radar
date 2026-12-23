@@ -20,7 +20,7 @@ def _timeline_dir(folder: Path, today: dt.date) -> None:
                 "what": f"{title} 是什么", "why": f"{title} 和做视频的关系",
                 "sources": [{"name": "官方", "url": f"https://example.com/{eid}"}], "checked": today.isoformat()}
     soon, past, due = today + dt.timedelta(days=10), today - dt.timedelta(days=45), today - dt.timedelta(days=3)
-    nxt = timeline.add_months(today.replace(day=1), 1)
+    nxt = timeline.add_months(soon.replace(day=1), 1)  # month-only event must sort after soon
     events = [ev("soon-launch", "video", soon.isoformat(), "scheduled", 3, "星河发售", "游戏"),
               ev("old-model", "ai", past.isoformat(), "done", 2, "旧模型发布"),
               ev("due-day", "ai", due.isoformat(), "scheduled", 2, "定档大会", "大会"),

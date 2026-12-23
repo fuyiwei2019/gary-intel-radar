@@ -48,7 +48,7 @@ jobs:
       contents: read
       pages: read
     env:
-      RADAR_DATA_DIR: ${{ runner.temp }}/radar-data
+      RADAR_DATA_DIR: /tmp/intel-radar-state
       R2_BUCKET: ${{ vars.R2_BUCKET }}
       R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
       AWS_REQUEST_CHECKSUM_CALCULATION: when_required

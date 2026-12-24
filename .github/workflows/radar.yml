@@ -93,6 +93,7 @@ jobs:
           RADAR_PUBLIC_URL: ${{ steps.pages.outputs.base_url }}
           TIKHUB_MAX_CALLS: '100'
           TIKHUB_MAX_USD: '0.15'
+          RADAR_ENABLE_DEEP: 'false'
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail

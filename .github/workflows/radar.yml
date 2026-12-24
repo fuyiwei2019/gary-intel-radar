@@ -12,7 +12,7 @@ on:
         type: choice
         required: true
         default: verify
-        options: [verify, initialize, run, publish]
+        options: [verify, initialize, run, reanalyze, publish]
 
 permissions:
   contents: read
@@ -95,6 +95,7 @@ jobs:
           TIKHUB_MAX_USD: '0.15'
           RADAR_ENABLE_DEEP: 'false'
           EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
           : "${TIKHUB_API_KEY:?Configure TIKHUB_API_KEY}"
@@ -102,11 +103,46 @@ jobs:
           : "${LLM_BASE_URL:?Configure LLM_BASE_URL}"
           : "${LLM_MODEL:?Configure LLM_MODEL}"
           export RADAR_SHARE_URL="${RADAR_PUBLIC_URL%/}/#intel-radar?day={day}&item={item}"
-          if [ "$EVENT" = schedule ]; then
+          if [ "$MODE" = reanalyze ]; then
+            echo "Reanalyzing historical data from R2"
+            python -u -m radar run --reuse 48
+          elif [ "$EVENT" = schedule ]; then
             python -u -m radar run --if-missing --only tiktok,x,youtube,youtube_short,github_trending,github_search,hf
           else
             python -u -m radar run --only tiktok,x,youtube,youtube_short,github_trending,github_search,hf
           fi
+
+          python - <<'PY'
+          import json
+          from radar import db
+
+          con = db.connect()
+          row = con.execute(
+              "SELECT payload FROM briefs ORDER BY day DESC LIMIT 1"
+          ).fetchone()
+
+          if not row:
+              raise SystemExit("ERROR: No brief generated")
+
+          brief = json.loads(row["payload"])
+          errors = brief["stats"].get("errors", [])
+
+          failed = [
+              name for name in ("video", "x", "tools")
+              if any(e.startswith(name + ":") for e in errors)
+          ]
+
+          print("Analysis errors:", errors)
+          print("Failed sections:", failed)
+
+          if len(failed) == 3:
+              raise SystemExit(
+                  "ERROR: All core analysis sections failed. Publishing blocked."
+              )
+
+          print("Analysis validation passed")
+          PY
+
           python scripts/radar_state.py validate
       - name: Save verified snapshot before publishing
         if: inputs.mode != 'publish'

@@ -102,9 +102,9 @@ jobs:
           : "${LLM_MODEL:?Configure LLM_MODEL}"
           export RADAR_SHARE_URL="${RADAR_PUBLIC_URL%/}/#intel-radar?day={day}&item={item}"
           if [ "$EVENT" = schedule ]; then
-            python -m radar run --if-missing
+            python -u -m radar run --if-missing --only tiktok,x,youtube,youtube_short,github_trending,github_search,hf
           else
-            python -m radar run
+            python -u -m radar run --only tiktok,x,youtube,youtube_short,github_trending,github_search,hf
           fi
           python scripts/radar_state.py validate
       - name: Save verified snapshot before publishing

@@ -242,7 +242,11 @@ STRONG_AI_TERMS = [
 
 # The daily run digs into these topics only (origin dates + more hits, radar.deep); about $0.015 TikHub a topic.
 # Rising topics only, to keep the cost down. Empty = no deep dive in the daily run.
-DEEP_DAILY_LABELS = ()
+DEEP_DAILY_LABELS = (
+    ("新起", "升温")
+    if _env("RADAR_ENABLE_DEEP", "true").lower() == "true"
+    else ()
+)
 
 # How far back counts as "now" vs "before" for novelty.
 RECENT_DAYS = 7

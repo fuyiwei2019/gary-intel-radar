@@ -188,7 +188,7 @@ def run(day: str | None = None, only: list[str] | None = None, skip_llm: bool = 
             prev = json.loads(last["stats"]) if last and last["stats"] else {}
             report["collect"], report["new_items"] = prev.get("collect") or {}, prev.get("new_items")
             # the page reports what the collection cost as well as this re-analysis
-            report["reused"] = {"cost": prev.get("reused", {}).get("cost") or prev.get("cost"), "hours": reuse_hours}
+            report["reused"] = {"cost": (prev.get("reused") or {}).get("cost") or prev.get("cost"), "hours": reuse_hours}
             log(f"reusing {len(items)} items from the last {reuse_hours} h")
             if only:   # refresh just these collectors on top of the stored items
                 fresh, rep = collect(only)

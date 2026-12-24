@@ -117,37 +117,54 @@ BILI_RANK_RIDS = [1012, 1010, 1001, 1005, 1007, 1003]
 
 # YouTube via TikHub (billed). order_by=this_week.
 YT_KEYWORDS = [
-    "AI video", "AI animation", "AI short film", "AI cartoon story",
-    "AI music video", "AI generated", "Seedance", "Kling AI", "Veo",
-    "faceless channel AI", "make money with AI", "Claude Code", "AI agent", "vibe coding",
+    "AI trend tutorial",
+    "viral AI video tutorial",
+    "AI photo trend tutorial",
+    "AI filter tutorial",
+    "AI video template",
+    "new AI tool",
+    "make money with AI",
+    "indie hacker",
 ]
 
 # Extra YouTube pass limited to videos under 4 minutes (where Shorts surface when sorted by views).
-YT_SHORT_KEYWORDS = ["AI video", "AI animation", "AI cartoon story", "AI short film", "AI music video", "Seedance"]
+YT_SHORT_KEYWORDS = [
+    "AI trend",
+    "AI photo trend",
+    "AI filter",
+    "AI template",
+]
 
 # X via TikHub search (billed). {since} is filled with the date two days back.
 X_QUERIES = [
-    ("zh_ai", "(AI OR 大模型 OR 智能体 OR Agent OR AGI) lang:zh min_faves:300 since:{since}"),
-    ("zh_video", "(AI视频 OR AI动画 OR AI短剧 OR AI漫剧 OR Seedance OR 可灵 OR 即梦 OR Sora OR Veo) lang:zh min_faves:80 since:{since}"),
-    ("zh_models", "(Claude OR GPT OR Gemini OR DeepSeek OR Codex OR Cursor OR Grok) lang:zh min_faves:300 since:{since}"),
-    ("zh_oss", "(开源 OR GitHub OR Skill OR 仓库) lang:zh min_faves:150 since:{since}"),
-    ("zh_money", "(赚钱 OR 变现 OR 月入 OR 副业 OR 出海 OR 收益) AI lang:zh min_faves:150 since:{since}"),
-    ("zh_creators", "(出海 OR 入驻 OR 博主 OR 创作者 OR 油管 OR YouTube) lang:zh min_faves:40 since:{since}"),
-    ("zh_join", "(入驻 OR 第一条 OR 首条 OR 来X OR 来推特 OR 开推) lang:zh min_faves:20 since:{since}"),
-    ("zh_crossover", "(B站 OR 抖音 OR 小红书 OR UP主 OR 百万粉) (X OR 推特 OR 出海) lang:zh min_faves:30 since:{since}"),
-    ("en_video", "(\"AI video\" OR Sora OR Veo OR Kling OR Seedance OR Runway OR Higgsfield) min_faves:800 since:{since}"),
-    ("en_oss", "(\"open source\" OR github OR \"open-source\") (AI OR LLM OR agent) min_faves:800 since:{since}"),
-    ("en_labs", "(OpenAI OR Anthropic OR Claude OR Gemini OR DeepSeek OR xAI) min_faves:3000 since:{since}"),
-    ("en_money", "(MRR OR ARR OR \"per month\" OR revenue) (AI OR app OR SaaS) min_faves:500 since:{since}"),
+    (
+        "en_video",
+        '("AI trend" OR "AI filter" OR "AI template" OR "AI effect") lang:en min_faves:30 since:{since}'
+    ),
+    (
+        "en_tools",
+        '("AI generator" OR "AI tool" OR "AI app") lang:en min_faves:50 since:{since}'
+    ),
+    (
+        "en_money",
+        '(MRR OR ARR OR revenue OR "indie hacker") (AI OR app OR SaaS OR SEO) lang:en min_faves:50 since:{since}'
+    ),
+    (
+        "en_oss",
+        '("open source" OR GitHub) (AI OR generator OR agent) lang:en min_faves:100 since:{since}'
+    ),
+    (
+        "zh_money",
+        '(赚钱 OR 变现 OR 出海 OR 收益 OR 独立开发 OR SEO) lang:zh min_faves:20 since:{since}'
+    ),
 ]
 
 # Chinese AI-video creators on X, seeded in October 2026 from the accounts whose posts were mostly AI-video work
 # (Seedance / 即梦 / 可灵 …), adult-promo accounts removed. Re-derive it from your own runs now and then.
 X_ZH_CREATORS = ["johnAGI168", "yaohui12138", "eternityspring", "zmdsb259414", "Pluvio9yte", "FromSummerF", "PixelAigc",
                  "AndyL5cc", "aiwarts", "Saccc_c", "Super_Nius", "rngzhwn199456", "wanerfu", "AI_jacksaku", "isnail"]
-X_QUERIES.append(("zh_creators_ai", "(" + " OR ".join("from:" + a for a in X_ZH_CREATORS) + ") since:{since}"))
 
-X_PAGES = 2   # pages per query (20 tweets each)
+X_PAGES = 1   # pages per query (20 tweets each)
 
 # 抖音 via TikHub's v3 video search (POST, $0.01 a call, up to 1000 results by heat index, last 7 days).
 # label 1 = 低粉爆款 (small accounts that blew up). No play counts on 抖音; likes and followers are there.
@@ -155,7 +172,15 @@ DOUYIN_QUERIES = [("AI短剧", 0), ("AI动画", 0), ("AI漫剧", 0), ("AI视频"
 DOUYIN_PER_QUERY = 80
 
 # TikTok via TikHub app search ($0.001), most liked in the last week; "ai video" alone returns almost nothing.
-TIKTOK_KEYWORDS = ["AI animation", "AI short film", "AI story", "AI cartoon"]
+TIKTOK_KEYWORDS = [
+    "AI trend",
+    "AI video trend",
+    "AI photo trend",
+    "AI filter",
+    "AI template",
+    "AI effect",
+    "viral AI",
+]
 
 # 小红书 video notes via TikHub ($0.01), most popular in the last week. No follower counts.
 XHS_KEYWORDS = ["AI视频", "AI短剧"]
@@ -217,7 +242,7 @@ STRONG_AI_TERMS = [
 
 # The daily run digs into these topics only (origin dates + more hits, radar.deep); about $0.015 TikHub a topic.
 # Rising topics only, to keep the cost down. Empty = no deep dive in the daily run.
-DEEP_DAILY_LABELS = ("新起", "升温")
+DEEP_DAILY_LABELS = ()
 
 # How far back counts as "now" vs "before" for novelty.
 RECENT_DAYS = 7

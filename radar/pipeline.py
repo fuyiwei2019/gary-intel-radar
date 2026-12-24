@@ -196,12 +196,17 @@ def run(day: str | None = None, only: list[str] | None = None, skip_llm: bool = 
                 report["collect"] = {**report["collect"], **rep}
                 items = fresh + items
             items = dedupe(items)
+            if not items:
+                raise RuntimeError("No historical items available for reanalysis")
         else:
             items, report["collect"] = collect(only)
             log(f"collected {len(items)} items")
             report["new_items"] = db.upsert_items(con, items)
         score.annotate(items, con)
-        report["followers"] = enrich_followers(con, items)
+        if reuse_hours and not only:
+            report["followers"] = {"skipped": "reuse mode"}
+        else:
+            report["followers"] = enrich_followers(con, items)
         score.annotate(items, con)
         db.upsert_items(con, [it for it in items if it["kind"] == "video"])   # store follower counts
         hist = history_days(con)
